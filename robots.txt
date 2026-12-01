@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://actuarial-hub.github.io/sitemap.xml

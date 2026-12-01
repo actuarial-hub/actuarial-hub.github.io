@@ -2,16 +2,214 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<title>Actuarial Hub · Edgar Gerardo Alarcón González</title>
-<meta name="description" content="Actuarial Hub: acervo abierto de ciencia actuarial de Edgar Gerardo Alarcón González (UNAM) con clases, investigación y más.">
-<meta property="og:title" content="Actuarial Hub · Edgar Gerardo Alarcón González">
-<meta property="og:description" content="Acervo abierto de ciencia actuarial: clases, investigación y más.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Edgar Gerardo Alarcón González · Actuarial Hub (ciencia actuarial, UNAM)</title>
+<meta name="description" content="Página oficial de Edgar Gerardo Alarcón González, actuario y maestro en estadística (UNAM). Actuarial Hub (antes R Actuarial): curso de Teoría del Riesgo, tesis Conteo Rápido 2021 (INE), código en R y canal de YouTube.">
+<meta name="author" content="Edgar Gerardo Alarcón González">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://actuarial-hub.github.io/">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0e1f3d">
+
+<meta property="og:type" content="profile">
+<meta property="og:locale" content="es_MX">
+<meta property="og:site_name" content="Actuarial Hub">
+<meta property="og:title" content="Edgar Gerardo Alarcón González · Actuarial Hub">
+<meta property="og:description" content="Acervo abierto de ciencia actuarial: Teoría del Riesgo, tesis, código en R y clases en YouTube.">
 <meta property="og:url" content="https://actuarial-hub.github.io/">
-<link rel="canonical" href="https://actuarial-hub.notion.site/3d4c48fb3309817cb2cbcbe64ca15760">
-<meta http-equiv="refresh" content="0; url=https://actuarial-hub.notion.site/3d4c48fb3309817cb2cbcbe64ca15760">
-<script>location.replace("https://actuarial-hub.notion.site/3d4c48fb3309817cb2cbcbe64ca15760");</script>
+<meta property="og:image" content="https://actuarial-hub.github.io/img/og.jpg">
+<meta property="profile:first_name" content="Edgar Gerardo">
+<meta property="profile:last_name" content="Alarcón González">
+<meta name="twitter:card" content="summary_large_image">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://actuarial-hub.github.io/#edgar",
+      "name": "Edgar Gerardo Alarcón González",
+      "alternateName": ["Edgar Alarcón", "Edgar Alarcón González", "Edgar G. Alarcón González", "A1arcon"],
+      "givenName": "Edgar Gerardo",
+      "familyName": "Alarcón González",
+      "jobTitle": "Actuario y Maestro en Estadística · Catedrático universitario",
+      "description": "Actuario y Maestro en Estadística por la UNAM; profesor de Teoría del Riesgo en la Facultad de Ciencias y creador de Actuarial Hub.",
+      "url": "https://actuarial-hub.github.io/",
+      "image": "https://actuarial-hub.github.io/img/gatitas-hub.png",
+      "email": "mailto:alarcon@ciencias.unam.mx",
+      "affiliation": {"@type": "CollegeOrUniversity", "name": "Facultad de Ciencias, UNAM", "url": "https://www.fciencias.unam.mx/"},
+      "alumniOf": {"@type": "CollegeOrUniversity", "name": "Universidad Nacional Autónoma de México (UNAM)"},
+      "knowsAbout": ["Ciencia actuarial", "Teoría del Riesgo", "Estadística", "Probabilidad", "R", "Muestreo", "Conteo Rápido"],
+      "sameAs": [
+        "https://www.youtube.com/@Actuarial-Hub",
+        "https://www.linkedin.com/in/a1arcon/",
+        "https://github.com/A1arcon",
+        "https://github.com/A1arcon/R_Actuarial",
+        "https://actuarial-hub.notion.site/3d4c48fb3309817cb2cbcbe64ca15760",
+        "https://edgar-alarcon.shinyapps.io/CONF_2021/"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://actuarial-hub.github.io/#sitio",
+      "name": "Actuarial Hub",
+      "alternateName": ["R Actuarial", "Actuarial Hub · Edgar Gerardo Alarcón González"],
+      "url": "https://actuarial-hub.github.io/",
+      "inLanguage": "es",
+      "author": {"@id": "https://actuarial-hub.github.io/#edgar"}
+    },
+    {
+      "@type": "ProfilePage",
+      "url": "https://actuarial-hub.github.io/",
+      "name": "Edgar Gerardo Alarcón González · Actuarial Hub",
+      "mainEntity": {"@id": "https://actuarial-hub.github.io/#edgar"}
+    }
+  ]
+}
+</script>
+
+<style>
+  :root{
+    --navy:#0e1f3d; --navy2:#16305c; --gold:#d4af37; --gold2:#f1d98a;
+    --paper:#fbf8f1; --ink:#1d2433; --muted:#5b6577; --line:#e7e0cf;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:"Source Sans 3",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--paper);line-height:1.6}
+  a{color:var(--navy2)}
+  .serif{font-family:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+
+  header.hero{background:radial-gradient(1200px 500px at 75% 30%,#21417a 0%,var(--navy) 60%);color:#fff;overflow:hidden}
+  .hero .wrap{max-width:1100px;margin:auto;padding:56px 24px 40px;display:grid;grid-template-columns:1.15fr .85fr;gap:32px;align-items:center}
+  .eyebrow{color:var(--gold2);letter-spacing:.14em;text-transform:uppercase;font-size:.85rem;font-weight:600;margin:0 0 10px}
+  h1{font-size:clamp(2.1rem,4.6vw,3.4rem);line-height:1.08;margin:0 0 14px}
+  h1 .hub{display:block;color:var(--gold);font-size:.62em;margin-top:8px}
+  .lede{font-size:1.15rem;color:#d7deeb;max-width:36em;margin:0 0 26px}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;font-weight:700;text-decoration:none;transition:transform .15s,box-shadow .15s}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.25)}
+  .btn.gold{background:var(--gold);color:var(--navy)}
+  .btn.ghost{border:2px solid rgba(255,255,255,.55);color:#fff}
+  .hero-cats{position:relative;justify-self:center}
+  .hero-cats::before{content:"";position:absolute;inset:8% 6% 4%;background:var(--paper);border-radius:50%;opacity:.96;box-shadow:0 0 0 8px rgba(212,175,55,.35)}
+  .hero-cats img{position:relative;width:min(380px,80vw);height:auto;display:block}
+
+  main{max-width:1100px;margin:auto;padding:8px 24px 40px}
+  section{margin:48px 0}
+  h2{font-size:1.75rem;color:var(--navy);margin:0 0 6px}
+  h2::after{content:"";display:block;width:56px;height:3px;background:var(--gold);margin-top:8px;border-radius:2px}
+  .sub{color:var(--muted);margin:10px 0 24px}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 18px 20px;text-decoration:none;color:inherit;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s,border-color .15s}
+  .card:hover{transform:translateY(-4px);box-shadow:0 14px 30px rgba(14,31,61,.12);border-color:var(--gold)}
+  .card img{width:140px;height:140px;align-self:center;margin:-4px 0 6px}
+  .card .num{font-size:.8rem;font-weight:700;letter-spacing:.12em;color:#9a7b1c}
+  .card h3{margin:2px 0 6px;color:var(--navy);font-size:1.2rem}
+  .card p{margin:0;color:var(--muted);font-size:.97rem;flex:1}
+  .card .go{margin-top:12px;font-weight:700;color:var(--navy2)}
+
+  .about{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  .panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}
+  .panel ul{margin:0;padding-left:1.1em}
+  .contact a{word-break:break-word}
+  blockquote{margin:0;padding:18px 22px;border-left:4px solid var(--gold);background:#fff;border-radius:0 14px 14px 0;font-style:italic;color:#3b4558}
+
+  footer{background:var(--navy);color:#c7d0e0;text-align:center;padding:26px 16px;font-size:.92rem}
+  footer a{color:var(--gold2)}
+  @media (max-width:820px){
+    .hero .wrap{grid-template-columns:1fr;text-align:center;padding-top:36px}
+    .cta{justify-content:center}.lede{margin-inline:auto}
+    .hero-cats{order:-1}.hero-cats img{width:min(280px,70vw)}
+    .about{grid-template-columns:1fr}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
 </head>
 <body>
-<p>Redirigiendo a <a href="https://actuarial-hub.notion.site/3d4c48fb3309817cb2cbcbe64ca15760">Actuarial Hub</a>…</p>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Página oficial · Ciencia actuarial · UNAM</p>
+      <h1 class="serif">Edgar Gerardo Alarcón González<span class="hub">Actuarial Hub</span></h1>
+      <p class="lede">Actuario y Maestro en Estadística por la UNAM y catedrático de la Facultad de Ciencias. Aquí está mi acervo abierto: el curso de Teoría del Riesgo, mi tesis sobre el Conteo Rápido 2021 del INE, código en R y las clases de mi canal de YouTube.</p>
+      <div class="cta">
+        <a class="btn gold" href="https://actuarial-hub.notion.site/3d4c48fb3309817cb2cbcbe64ca15760">📚 Entrar a Actuarial Hub</a>
+        <a class="btn ghost" href="https://www.youtube.com/@Actuarial-Hub">▶ Canal de YouTube</a>
+      </div>
+    </div>
+    <div class="hero-cats">
+      <picture>
+        <source srcset="img/gatitas-hub.webp" type="image/webp">
+        <img src="img/gatitas-hub.png" width="480" height="480" alt="Las dos gatitas mascotas de Actuarial Hub, en acuarela, con moño, junto a un libro abierto y una gráfica">
+      </picture>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section id="contenido">
+    <h2 class="serif">¿Qué encuentras en Actuarial Hub?</h2>
+    <p class="sub">Todo el material vive en Notion, gratis y abierto para cualquiera. Elige por dónde empezar:</p>
+    <div class="grid">
+      <a class="card" href="https://www.youtube.com/@Actuarial-Hub">
+        <picture><source srcset="img/gatitas-g02.webp" type="image/webp"><img src="img/gatitas-g02.png" width="320" height="320" alt="Gatita atigrada en acuarela con claqueta y cámara" loading="lazy"></picture>
+        <span class="num">I</span>
+        <h3>Canal de YouTube</h3>
+        <p>Clases completas de Teoría del Riesgo, Shorts por clase y cápsulas de R, probabilidad y simulación.</p>
+        <span class="go">@Actuarial-Hub →</span>
+      </a>
+      <a class="card" href="https://actuarial-hub.notion.site/3d4c48fb3309814e8dfaf55f90563ce7">
+        <picture><source srcset="img/gatitas-riesgo.webp" type="image/webp"><img src="img/gatitas-riesgo.png" width="320" height="320" alt="Gatita siamesa en acuarela con un escudo dorado" loading="lazy"></picture>
+        <span class="num">II</span>
+        <h3>Teoría del Riesgo</h3>
+        <p>Curso completo (Facultad de Ciencias, UNAM) en 10 temas: notas en LaTeX, código en R, videos y bibliografía. Útil para los exámenes de la SoA.</p>
+        <span class="go">Ir al curso →</span>
+      </a>
+      <a class="card" href="https://actuarial-hub.notion.site/3d4c48fb330981329d60f692e2bbc946">
+        <picture><source srcset="img/gatitas-g05.webp" type="image/webp"><img src="img/gatitas-g05.png" width="320" height="320" alt="Gatita siamesa en acuarela junto a una urna electoral" loading="lazy"></picture>
+        <span class="num">III</span>
+        <h3>Tesis · Conteo Rápido 2021 (INE)</h3>
+        <p>«Estimación de la conformación de la Cámara de Diputados en el Conteo Rápido 2021», capítulo por capítulo, con su código en R.</p>
+        <span class="go">Leer la tesis →</span>
+      </a>
+      <a class="card" href="https://actuarial-hub.notion.site/3d4c48fb3309817cb2cbcbe64ca15760">
+        <picture><source srcset="img/gatitas-hub.webp" type="image/webp"><img src="img/gatitas-hub.png" width="320" height="320" alt="Las dos gatitas de Actuarial Hub en acuarela" loading="lazy"></picture>
+        <span class="num">IV</span>
+        <h3>Más temas</h3>
+        <p>IA Aplicada, Cápsulas AMAT, probabilidad, estadística, finanzas, cheat-sheet de R y biblioteca digital.</p>
+        <span class="go">Ver todo el acervo →</span>
+      </a>
+    </div>
+  </section>
+
+  <section id="acerca" class="about">
+    <div class="panel">
+      <h2 class="serif">Sobre mí</h2>
+      <p>Soy <strong>Edgar Gerardo Alarcón González</strong>, actuario y maestro en estadística por la Universidad Nacional Autónoma de México. Imparto <strong>Teoría del Riesgo</strong> en la Facultad de Ciencias de la UNAM y comparto mis clases en YouTube.</p>
+      <p><strong>Actuarial Hub</strong> nació como el repositorio de GitHub <a href="https://github.com/A1arcon/R_Actuarial">R Actuarial</a>, una colección de código en R para probabilidad, estadística, riesgo y finanzas, y hoy es un acervo completo en Notion.</p>
+      <p>Las dos gatitas en acuarela son las mascotas del canal y del sitio. 🐾</p>
+    </div>
+    <div class="panel contact" id="contacto">
+      <h2 class="serif">Contacto</h2>
+      <ul>
+        <li>✉️ <a href="mailto:alarcon@ciencias.unam.mx">alarcon@ciencias.unam.mx</a></li>
+        <li>💬 <a href="https://wa.me/525539120683">WhatsApp</a></li>
+        <li>💼 <a href="https://www.linkedin.com/in/a1arcon/">LinkedIn · in/a1arcon</a></li>
+        <li>▶️ <a href="https://www.youtube.com/@Actuarial-Hub">YouTube · @Actuarial-Hub</a></li>
+        <li>💻 <a href="https://github.com/A1arcon">GitHub · A1arcon</a></li>
+        <li>📊 <a href="https://edgar-alarcon.shinyapps.io/CONF_2021/">Apps Shiny</a></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  © Edgar Gerardo Alarcón González · <a href="https://actuarial-hub.notion.site/3d4c48fb3309817cb2cbcbe64ca15760">Actuarial Hub</a> · Facultad de Ciencias, UNAM
+</footer>
 </body>
 </html>
