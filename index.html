@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Actuarial Hub · Edgar Gerardo Alarcón González</title>
-<meta name="description" content="Actuarial Hub: acervo abierto y gratuito de ciencia actuarial de Edgar Gerardo Alarcón González (UNAM). Curso de Teoría del Riesgo, tesis, código en R y clases en YouTube.">
+<meta name="description" content="Actuarial Hub: acervo abierto y gratuito de ciencia actuarial de Edgar Gerardo Alarcón González (UNAM). Probabilidad, Estadística, Matemáticas Financieras, Teoría del Riesgo Actuarial, exámenes de la SoA, código en R y clases en YouTube.">
 <meta name="author" content="Edgar Gerardo Alarcón González">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://actuarial-hub.github.io/">
@@ -16,7 +16,7 @@
 <meta property="og:locale" content="es_MX">
 <meta property="og:site_name" content="Actuarial Hub">
 <meta property="og:title" content="Actuarial Hub · Edgar Gerardo Alarcón González">
-<meta property="og:description" content="Acervo abierto de ciencia actuarial: Teoría del Riesgo, tesis, código en R y clases en YouTube.">
+<meta property="og:description" content="Acervo abierto de ciencia actuarial: Probabilidad, Estadística, Matemáticas Financieras, Teoría del Riesgo Actuarial, código en R y clases en YouTube.">
 <meta property="og:url" content="https://actuarial-hub.github.io/">
 <meta property="og:image" content="https://actuarial-hub.github.io/img/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -39,7 +39,7 @@
       "email": "mailto:alarcon@ciencias.unam.mx",
       "affiliation": {"@type": "CollegeOrUniversity", "name": "Facultad de Ciencias, UNAM", "url": "https://www.fciencias.unam.mx/"},
       "alumniOf": {"@type": "CollegeOrUniversity", "name": "Universidad Nacional Autónoma de México (UNAM)"},
-      "knowsAbout": ["Ciencia actuarial", "Teoría del Riesgo", "Estadística", "Probabilidad", "R"],
+      "knowsAbout": ["Ciencia actuarial", "Probabilidad", "Estadística", "Matemáticas Financieras", "Teoría del Riesgo", "R", "Inteligencia artificial aplicada"],
       "sameAs": [
         "https://www.youtube.com/@Actuarial-Hub",
         "https://www.linkedin.com/in/a1arcon/",
@@ -96,7 +96,7 @@
     background:var(--panel);border:1px solid var(--line);color:var(--green);font-size:.9rem}
   h1{margin:0 0 10px;font-size:clamp(2.3rem,7vw,3.6rem);line-height:1.05;letter-spacing:-.01em}
   h1 span{color:var(--blue)}
-  .lede{margin:0 auto 30px;max-width:30em;color:var(--muted);font-size:1.05rem;line-height:1.6}
+  .lede{margin:0 auto 16px;max-width:30em;color:var(--muted);font-size:1.05rem;line-height:1.6}
   .lede strong{color:var(--txt);font-weight:600}
 
   .btn{
@@ -118,11 +118,55 @@
   footer nav a:hover{border-color:var(--blue)}
   footer nav a i{font-style:normal;margin-right:6px}
   footer .who{margin:0}
-  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+  @media (max-width:600px){footer{padding-bottom:70px}}
+
+  .tags{list-style:none;margin:0 auto 28px;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:560px}
+  .tags li{font-size:.82rem;padding:5px 12px;border-radius:999px;background:var(--panel);border:1px solid var(--line)}
+  .tags .c1{color:var(--blue)} .tags .c2{color:var(--green)} .tags .c3{color:var(--amber)} .tags .c4{color:var(--orange)} .tags .c5{color:var(--purple)}
+
+  /* Pantalla de entrada */
+  #intro{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;
+    background:radial-gradient(700px 420px at 50% 40%, rgba(90,169,255,.16), transparent 70%), var(--bg);
+    transition:opacity .8s ease, visibility .8s; text-align:center; padding:24px}
+  #intro.off{opacity:0;visibility:hidden}
+  #intro .logo{font-size:clamp(1.8rem,6vw,2.8rem);font-weight:700;margin:0}
+  #intro .logo span{color:var(--blue)}
+  #intro .sub{color:var(--muted);margin:-8px 0 6px;font-size:.95rem}
+  .play{position:relative;width:132px;height:132px;border-radius:50%;border:0;cursor:pointer;
+    background:var(--orange);color:#1a1206;font-family:inherit;font-weight:700;font-size:1.1rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+    box-shadow:0 0 0 0 rgba(255,154,60,.6);animation:pulse 2s infinite}
+  .play svg{width:34px;height:34px;margin-left:5px}
+  .play:focus-visible{outline:3px solid var(--blue);outline-offset:4px}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,154,60,.55)}70%{box-shadow:0 0 0 26px rgba(255,154,60,0)}100%{box-shadow:0 0 0 0 rgba(255,154,60,0)}}
+  .hint{color:var(--muted);font-size:.85rem;margin:0}
+  .silent{background:none;border:0;color:var(--blue);font:inherit;font-size:.85rem;cursor:pointer;text-decoration:underline}
+  .eq{display:flex;gap:4px;height:22px;align-items:flex-end}
+  .eq i{width:5px;border-radius:2px;background:var(--blue);animation:eq 1s infinite ease-in-out}
+  .eq i:nth-child(2){background:var(--green);animation-delay:.15s}.eq i:nth-child(3){background:var(--amber);animation-delay:.3s}
+  .eq i:nth-child(4){background:var(--orange);animation-delay:.45s}.eq i:nth-child(5){background:var(--purple);animation-delay:.6s}
+  @keyframes eq{0%,100%{height:6px}50%{height:22px}}
+  #mute{position:fixed;bottom:16px;right:16px;z-index:5;background:var(--panel);border:1px solid var(--line);color:var(--txt);
+    border-radius:999px;padding:6px 12px;font:inherit;font-size:.85rem;cursor:pointer;display:none}
+  #mute.on{display:block}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <div class="bar"></div>
+<div id="intro" role="dialog" aria-label="Bienvenida">
+  <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  <p class="logo">Actuarial <span>Hub</span></p>
+  <p class="sub">Ciencia actuarial abierta · UNAM</p>
+  <button class="play" id="play" type="button" aria-label="Entrar con música y voz">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg>
+    Entrar
+  </button>
+  <p class="hint">🔊 Con música y voz de bienvenida</p>
+  <button class="silent" id="silent" type="button">entrar sin sonido</button>
+</div>
+<button id="mute" type="button" aria-label="Silenciar">🔊 Sonido</button>
+<audio id="music" src="musica.mp3" preload="auto"></audio>
+<audio id="voice" src="bienvenida.mp3" preload="auto"></audio>
 <div class="corner"><b>Actuarial Hub</b> · Ciencia actuarial · UNAM</div>
 
 <main>
@@ -135,7 +179,10 @@
     </div>
     <p class="hello">¡Hola, qué tal! Bienvenido</p>
     <h1>Actuarial <span>Hub</span></h1>
-    <p class="lede">El acervo abierto y gratuito de ciencia actuarial de <strong>Edgar Gerardo Alarcón González</strong>: Teoría del Riesgo, tesis, código en R y clases en video.</p>
+    <p class="lede">El acervo abierto y gratuito de ciencia actuarial de <strong>Edgar Gerardo Alarcón González</strong>.</p>
+    <ul class="tags">
+      <li class="c1">Probabilidad</li><li class="c2">Estadística</li><li class="c3">Matemáticas Financieras</li><li class="c4">Teoría del Riesgo Actuarial</li><li class="c5">Exámenes SoA</li><li class="c1">Código en R</li><li class="c2">IA aplicada</li><li class="c3">Clases en video</li>
+    </ul>
     <a class="btn" id="go" href="https://actuarial-hub.notion.site/3d4c48fb3309817cb2cbcbe64ca15760">Entrar a Actuarial Hub →</a>
     <p class="redirect" id="redir" aria-live="polite"></p>
   </div>
@@ -152,11 +199,31 @@
 
 <script>
 (function(){
-  var url = document.getElementById('go').href, s = 30, box = document.getElementById('redir'), t;
-  function paint(){ box.innerHTML = 'Te llevamos en <span id="n">' + s + '</span> s… <button type="button" id="stay">quedarme aquí</button>';
-    document.getElementById('stay').onclick = function(){ clearInterval(t); box.textContent = 'Redirección cancelada. Usa el botón cuando quieras.'; }; }
-  paint();
-  t = setInterval(function(){ s--; if (s <= 0){ clearInterval(t); window.location.href = url; } else { document.getElementById('n').textContent = s; } }, 1000);
+  var url = document.getElementById('go').href, s = 30, box = document.getElementById('redir'), t = null;
+  var intro = document.getElementById('intro'), music = document.getElementById('music'), voice = document.getElementById('voice'), mute = document.getElementById('mute');
+  var MUS = 0.45, DUCK = 0.14, fadeT = null;
+  function fadeTo(a, v, ms){ clearInterval(fadeT); var st = a.volume, n = Math.max(1, Math.round(ms/40)), k = 0;
+    fadeT = setInterval(function(){ k++; a.volume = Math.min(1, Math.max(0, st + (v - st) * k / n)); if (k >= n) clearInterval(fadeT); }, 40); }
+  function countdown(){
+    box.innerHTML = 'Te llevamos en <span id="n">' + s + '</span> s… <button type="button" id="stay">quedarme aquí</button>';
+    document.getElementById('stay').onclick = function(){ clearInterval(t); box.textContent = 'Redirección cancelada. Usa el botón cuando quieras.'; };
+    t = setInterval(function(){ s--; if (s <= 0){ clearInterval(t); window.location.href = url; } else { document.getElementById('n').textContent = s; } }, 1000);
+  }
+  function enter(withSound){
+    intro.classList.add('off');
+    if (withSound){
+      try { music.volume = 0; var p = music.play(); if (p && p.catch) p.catch(function(){}); fadeTo(music, MUS, 1500); } catch(e){}
+      setTimeout(function(){ try { voice.volume = 1; var q = voice.play(); if (q && q.then) q.then(function(){ fadeTo(music, DUCK, 500); }).catch(function(){}); } catch(e){} }, 1600);
+      voice.addEventListener('ended', function(){ fadeTo(music, MUS, 1200); });
+      mute.classList.add('on');
+    }
+    countdown();
+    document.getElementById('go').focus({preventScroll:true});
+  }
+  document.getElementById('play').onclick = function(){ enter(true); };
+  document.getElementById('silent').onclick = function(){ enter(false); };
+  mute.onclick = function(){ var m = !music.muted; music.muted = voice.muted = m; mute.textContent = m ? '🔇 Sin sonido' : '🔊 Sonido'; };
+  document.getElementById('go').addEventListener('click', function(){ try { music.pause(); voice.pause(); } catch(e){} });
 })();
 </script>
 </body>
