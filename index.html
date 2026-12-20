@@ -161,7 +161,7 @@
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg>
     Entrar
   </button>
-  <p class="hint">🔊 Con música y voz de bienvenida</p>
+  <p class="hint">🔊 Toca en cualquier parte para entrar con música y voz</p>
   <button class="silent" id="silent" type="button">entrar sin sonido</button>
 </div>
 <button id="mute" type="button" aria-label="Silenciar">🔊 Sonido</button>
@@ -199,31 +199,60 @@
 
 <script>
 (function(){
-  var url = document.getElementById('go').href, s = 30, box = document.getElementById('redir'), t = null;
+  var TEXTO = '¡Hola, qué tal! Bienvenido a Actuarial Hub, el acervo abierto y gratuito de ciencia actuarial. Aquí encontrarás Probabilidad, Estadística, Matemáticas Financieras, Teoría del Riesgo Actuarial, preparación para los exámenes de la SoA, código en R, inteligencia artificial aplicada y todas las clases del canal. Da clic en Entrar y comencemos.';
+  var url = document.getElementById('go').href, s = 30, box = document.getElementById('redir'), t = null, started = false;
   var intro = document.getElementById('intro'), music = document.getElementById('music'), voice = document.getElementById('voice'), mute = document.getElementById('mute');
-  var MUS = 0.45, DUCK = 0.14, fadeT = null;
+  var MUS = 0.45, DUCK = 0.14, fadeT = null, muted = false;
   function fadeTo(a, v, ms){ clearInterval(fadeT); var st = a.volume, n = Math.max(1, Math.round(ms/40)), k = 0;
     fadeT = setInterval(function(){ k++; a.volume = Math.min(1, Math.max(0, st + (v - st) * k / n)); if (k >= n) clearInterval(fadeT); }, 40); }
   function countdown(){
+    if (t) return;
     box.innerHTML = 'Te llevamos en <span id="n">' + s + '</span> s… <button type="button" id="stay">quedarme aquí</button>';
     document.getElementById('stay').onclick = function(){ clearInterval(t); box.textContent = 'Redirección cancelada. Usa el botón cuando quieras.'; };
     t = setInterval(function(){ s--; if (s <= 0){ clearInterval(t); window.location.href = url; } else { document.getElementById('n').textContent = s; } }, 1000);
   }
-  function enter(withSound){
-    intro.classList.add('off');
-    if (withSound){
-      try { music.volume = 0; var p = music.play(); if (p && p.catch) p.catch(function(){}); fadeTo(music, MUS, 1500); } catch(e){}
-      setTimeout(function(){ try { voice.volume = 1; var q = voice.play(); if (q && q.then) q.then(function(){ fadeTo(music, DUCK, 500); }).catch(function(){}); } catch(e){} }, 1600);
-      voice.addEventListener('ended', function(){ fadeTo(music, MUS, 1200); });
-      mute.classList.add('on');
-    }
-    countdown();
-    document.getElementById('go').focus({preventScroll:true});
+  function speakBrowser(){
+    if (!('speechSynthesis' in window) || muted) return;
+    var u = new SpeechSynthesisUtterance(TEXTO), vs = speechSynthesis.getVoices();
+    var pick = vs.filter(function(v){ return /^es-MX/i.test(v.lang); })[0] || vs.filter(function(v){ return /^es-US/i.test(v.lang); })[0] || vs.filter(function(v){ return /^es/i.test(v.lang); })[0];
+    if (pick) u.voice = pick; u.lang = pick ? pick.lang : 'es-MX'; u.rate = 1; u.pitch = 1;
+    u.onstart = function(){ fadeTo(music, DUCK, 500); }; u.onend = function(){ fadeTo(music, MUS, 1200); };
+    speechSynthesis.cancel(); speechSynthesis.speak(u);
   }
+  function playVoice(){
+    if (voice.error || !voice.currentSrc){ speakBrowser(); return; }
+    voice.volume = 1; var q = voice.play();
+    if (q && q.then) q.then(function(){ fadeTo(music, DUCK, 500); }).catch(function(){ speakBrowser(); });
+  }
+  voice.addEventListener('ended', function(){ fadeTo(music, MUS, 1200); });
+  function startSound(){
+    music.volume = 0; var p = music.play();
+    fadeTo(music, MUS, 1500);
+    setTimeout(playVoice, 1600);
+    mute.classList.add('on');
+    return p;
+  }
+  function reveal(){ intro.classList.add('off'); countdown(); }
+  function enter(withSound){
+    if (started) return; started = true;
+    reveal(); if (withSound) startSound();
+    removeListeners();
+  }
+  /* 1) Intento de sonar al abrir: algunos navegadores lo permiten (p. ej. Chrome si ya visitaste el sitio) */
+  try {
+    music.volume = 0; var auto = music.play();
+    if (auto && auto.then) auto.then(function(){ if (!started){ started = true; reveal(); fadeTo(music, MUS, 1500); setTimeout(playVoice, 1600); mute.classList.add('on'); removeListeners(); } }).catch(function(){});
+  } catch(e){}
+  /* 2) Si el navegador lo bloquea, el primer toque, clic o tecla en cualquier parte inicia todo */
+  function any(e){ if (e && e.target && e.target.id === 'silent') return; enter(true); }
+  var evs = ['pointerdown','keydown','touchstart'];
+  function removeListeners(){ evs.forEach(function(ev){ document.removeEventListener(ev, any, true); }); }
+  evs.forEach(function(ev){ document.addEventListener(ev, any, true); });
   document.getElementById('play').onclick = function(){ enter(true); };
   document.getElementById('silent').onclick = function(){ enter(false); };
-  mute.onclick = function(){ var m = !music.muted; music.muted = voice.muted = m; mute.textContent = m ? '🔇 Sin sonido' : '🔊 Sonido'; };
-  document.getElementById('go').addEventListener('click', function(){ try { music.pause(); voice.pause(); } catch(e){} });
+  if ('speechSynthesis' in window) { speechSynthesis.getVoices(); speechSynthesis.onvoiceschanged = function(){}; }
+  mute.onclick = function(){ muted = !muted; music.muted = voice.muted = muted; if (muted && 'speechSynthesis' in window) speechSynthesis.cancel(); mute.textContent = muted ? '🔇 Sin sonido' : '🔊 Sonido'; };
+  document.getElementById('go').addEventListener('click', function(){ try { music.pause(); voice.pause(); speechSynthesis.cancel(); } catch(e){} });
 })();
 </script>
 </body>
